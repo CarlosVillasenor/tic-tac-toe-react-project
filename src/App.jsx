@@ -136,11 +136,7 @@ function App() {
     <main>
       <section className='game-shell' aria-labelledby='game-title'>
         <header className='game-header'>
-          <div className='brand-mark' aria-hidden='true'>
-            <span className='brand-x'>X</span>
-            <span className='brand-divider'></span>
-            <span className='brand-o'>O</span>
-          </div>
+          <img src='/game-logo.png' alt='Tic-Tac-Toe logo' className='game-logo' />
           <div>
             <p className='eyebrow'>Classic strategy</p>
             <h1 id='game-title'>Tic-Tac-Toe</h1>
