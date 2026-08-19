@@ -36,7 +36,7 @@ function PlayerInfo({ initialName, symbol, isActive, onChangeName }) {
         {nameElement}
         <span className='player-symbol'>{symbol}</span>
       </span>
-      <button onClick={handleEditClick}>{isEditing ? 'Save' : 'Edit'}</button>;
+      <button onClick={handleEditClick} aria-label={`${isEditing ? 'Save' : 'Edit'} ${symbol} player name`}>{isEditing ? 'Save' : 'Edit'}</button>
     </li>
   );
 }

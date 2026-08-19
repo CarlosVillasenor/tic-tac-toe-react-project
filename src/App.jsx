@@ -58,6 +58,16 @@ function deriveWinner(gameBoard, playerNames) {
   return winner;
 }
 
+function deriveWinningCombination(gameBoard) {
+  return WINNING_COMBINATIONS.find((combination) => {
+    const firstSquareSymbol = gameBoard[combination[0].row][combination[0].col];
+    const secondSquareSymbol = gameBoard[combination[1].row][combination[1].col];
+    const thirdSquareSymbol = gameBoard[combination[2].row][combination[2].col];
+
+    return firstSquareSymbol && firstSquareSymbol === secondSquareSymbol && firstSquareSymbol === thirdSquareSymbol;
+  });
+}
+
 // Function to derive the current game board from the game turns.
 function deriveGameBoard(gameTurns) {
   // Create a deep copy of the initial game board. To avoid mutating the original state.
@@ -91,6 +101,7 @@ function App() {
 
   // Determine if there is a winner.
   const winner = deriveWinner(gameBoard, playerNames);
+  const winningCombination = deriveWinningCombination(gameBoard);
   // Determine if the game is a draw.
   const hasDraw = gameTurns.length === 9 && !winner;
 
@@ -123,7 +134,23 @@ function App() {
 
   return (
     <main>
-      <div id='game-container'>
+      <section className='game-shell' aria-labelledby='game-title'>
+        <header className='game-header'>
+          <div className='brand-mark' aria-hidden='true'>
+            <span className='brand-x'>X</span>
+            <span className='brand-divider'></span>
+            <span className='brand-o'>O</span>
+          </div>
+          <div>
+            <p className='eyebrow'>Classic strategy</p>
+            <h1 id='game-title'>Tic-Tac-Toe</h1>
+          </div>
+        </header>
+        <div className='turn-status' aria-live='polite'>
+          <span className={`turn-token ${activePlayer.toLowerCase()}`}>{activePlayer}</span>
+          <span>Player {activePlayer}'s turn</span>
+        </div>
+        <div id='game-container'>
         <ol id='players' className='highlight-player' >
           {/* Game players will be rendered here */}
           <PlayerInfo initialName={PLAYERS.X} symbol='X' isActive={activePlayer === 'X'} onChangeName={handlePlayerNameChange} />
@@ -131,9 +158,10 @@ function App() {
         </ol>
         { (winner || hasDraw) && 
         (<Gameover winner={winner} onRestart={resetGame} /> )}
-        <Gameboard onSquareSelected={handleSelectedSquare} board={gameBoard} />
-      </div>
-      <Log turns={gameTurns} />
+        <Gameboard onSquareSelected={handleSelectedSquare} board={gameBoard} winningCombination={winningCombination} />
+        </div>
+        <Log turns={gameTurns} />
+      </section>
     </main>
   )
 }
